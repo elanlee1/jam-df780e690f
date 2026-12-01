@@ -9,6 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Jam Playlist">
   <title>Jam Playlist</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥁</text></svg>">
   <style>
     :root {
       --bg: #140f0c;
@@ -109,23 +110,11 @@
     }
 
     .player { margin-top: 1rem; }
-    .player + .player {
-      margin-top: 0.9rem;
-      padding-top: 0.9rem;
-      border-top: 1px solid var(--card-edge);
-    }
-    .player-title {
-      margin: 0 0 0.65rem;
-      font-size: 0.86rem;
-      font-weight: 650;
-      letter-spacing: -0.01em;
-      line-height: 1.3;
-    }
 
     .controls {
       display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 0.55rem;
+      grid-template-columns: 1fr auto auto auto;
+      gap: 0.5rem;
     }
 
     button {
@@ -141,7 +130,7 @@
       justify-content: center;
       gap: 0.55rem;
       min-height: 3.6rem;
-      padding: 0.7rem 0.85rem;
+      padding: 0.7rem 0.7rem;
       border-radius: 14px;
       background: var(--amber);
       color: var(--amber-ink);
@@ -152,29 +141,29 @@
     .play:active { transform: scale(0.985); }
     .play.is-playing { background: #f4efe8; }
 
-    .back10 {
+    .skip {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 0.05rem;
-      width: 4.4rem;
-      min-width: 4.4rem;
+      width: 3.9rem;
+      min-width: 3.9rem;
       min-height: 3.6rem;
-      padding: 0.35rem 0.3rem;
+      padding: 0.35rem 0.2rem;
       border-radius: 14px;
       background: #3a2e25;
       color: var(--ink);
       font-weight: 700;
       line-height: 1;
     }
-    .back10:active { transform: scale(0.985); }
-    .back10-icon {
-      font-size: 1.45rem;
+    .skip:active { transform: scale(0.985); }
+    .skip-icon {
+      font-size: 1.35rem;
       line-height: 1;
     }
-    .back10-num {
-      font-size: 0.85rem;
+    .skip-num {
+      font-size: 0.8rem;
       letter-spacing: 0.02em;
       font-variant-numeric: tabular-nums;
     }
@@ -209,6 +198,42 @@
       height: 2rem;
       margin: 0;
       accent-color: var(--amber);
+    }
+
+    .stems {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+    }
+    .stem {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 3rem;
+      padding: 0.45rem 0.35rem;
+      border-radius: 14px;
+      background: #2f261f;
+      border: 1px solid var(--card-edge);
+      color: var(--mute);
+      font-size: 0.92rem;
+      font-weight: 650;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .stem:has(input:checked) {
+      background: #3a2e18;
+      border-color: #8a5a1e;
+      color: var(--ink);
+    }
+    .stem input {
+      width: 1.15rem;
+      height: 1.15rem;
+      margin: 0;
+      accent-color: var(--amber);
+      flex: none;
     }
 
     .links {
@@ -267,7 +292,7 @@
     <header>
       <p class="kicker">Workshop setlist</p>
       <h1>Jam Playlist</h1>
-      <p class="lede">Five songs for the session with Stephen. Each has the original recording, a band play-along (drums and bass out), a drum practice track (drums out, bass in), and a bass practice track (bass out, drums in) for Stephen. The practice tracks start with three seconds of silence, then a six-click count-in: 1, 2, then 1 2 3 4. Tap Back 10 to jump back and try a passage again.</p>
+      <p class="lede">Five songs for the session with Stephen and a guitarist. Each song has one player. Under it, check Bass, Drums, and Guitar to choose who plays along — all three checked is the original recording. Uncheck an instrument to practice that part. Every mix starts with three seconds of silence, then a six-click count-in: 1, 2, then 1 2 3 4. You can change the checkboxes while a song is playing. Tap Back 10 to jump back and try a passage again.</p>
       <p class="tip"><strong>AirPlay to the Workshop:</strong> tap Play, then pick the Workshop speaker in the AirPlay list. The page can’t choose that speaker for you. Volume is the phone’s buttons.</p>
     </header>
 
@@ -280,41 +305,21 @@
           <p class="facts">~113 BPM · 2:55</p>
         </div>
       </div>
-      <div class="player" data-player="original">
-        <h3 class="player-title">Original song</h3>
+      <div class="player">
         <div class="controls">
-          <button type="button" class="play" data-action="play" aria-label="Play Original song">
-            <span class="play-icon" aria-hidden="true">▶</span>
-            <span class="play-label" data-idle-label="Play">Play</span>
-          </button>
-          <button type="button" class="back10" data-action="back10" aria-label="Back 10 seconds">
-            <span class="back10-icon" aria-hidden="true">⟲</span>
-            <span class="back10-num">10</span>
-          </button>
-          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Original song">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M12 16.5 6 22h12l-6-5.5ZM3 3h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3v-2h3V5H3v11h3v2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
-          </svg>
-          </button>
-        </div>
-        <div class="transport">
-          <div class="times"><span class="elapsed">0:00</span><span class="remaining">-3:13</span></div>
-          <input type="range" class="seek" min="0" max="193" step="0.1" value="0" aria-label="Seek Fire, Original song">
-        </div>
-        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/fire-original.mp3"></audio>
-      </div>
-      <div class="player" data-player="band">
-        <h3 class="player-title">Band play-along (no drums, no bass)</h3>
-        <div class="controls">
-          <button type="button" class="play" data-action="play" aria-label="Play Band play-along (no drums, no bass)">
+          <button type="button" class="play" data-action="play" aria-label="Play Fire">
             <span class="play-icon" aria-hidden="true">▶</span>
             <span class="play-label" data-idle-label="Play along">Play along</span>
           </button>
-          <button type="button" class="back10" data-action="back10" aria-label="Back 10 seconds">
-            <span class="back10-icon" aria-hidden="true">⟲</span>
-            <span class="back10-num">10</span>
+          <button type="button" class="skip" data-action="back10" aria-label="Back 10 seconds">
+            <span class="skip-icon" aria-hidden="true">⟲</span>
+            <span class="skip-num">10</span>
           </button>
-          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Band play-along (no drums, no bass)">
+          <button type="button" class="skip" data-action="fwd10" aria-label="Forward 10 seconds">
+            <span class="skip-icon" aria-hidden="true">⟳</span>
+            <span class="skip-num">10</span>
+          </button>
+          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Fire">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path fill="currentColor" d="M12 16.5 6 22h12l-6-5.5ZM3 3h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3v-2h3V5H3v11h3v2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
           </svg>
@@ -322,60 +327,19 @@
         </div>
         <div class="transport">
           <div class="times"><span class="elapsed">0:00</span><span class="remaining">-2:55</span></div>
-          <input type="range" class="seek" min="0" max="175" step="0.1" value="0" aria-label="Seek Fire, Band play-along (no drums, no bass)">
+          <input type="range" class="seek" min="0" max="175" step="0.1" value="0" aria-label="Seek Fire">
         </div>
-        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/fire.mp3"></audio>
-      </div>
-      <div class="player" data-player="solo">
-        <h3 class="player-title">Drum practice (no drums)</h3>
-        <div class="controls">
-          <button type="button" class="play" data-action="play" aria-label="Play Drum practice (no drums)">
-            <span class="play-icon" aria-hidden="true">▶</span>
-            <span class="play-label" data-idle-label="Play along">Play along</span>
-          </button>
-          <button type="button" class="back10" data-action="back10" aria-label="Back 10 seconds">
-            <span class="back10-icon" aria-hidden="true">⟲</span>
-            <span class="back10-num">10</span>
-          </button>
-          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Drum practice (no drums)">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M12 16.5 6 22h12l-6-5.5ZM3 3h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3v-2h3V5H3v11h3v2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
-          </svg>
-          </button>
+        <div class="stems" role="group" aria-label="Instruments in the mix">
+          <label class="stem"><input type="checkbox" data-stem="bass" checked> Bass</label>
+          <label class="stem"><input type="checkbox" data-stem="drums" checked> Drums</label>
+          <label class="stem"><input type="checkbox" data-stem="guitar" checked> Guitar</label>
         </div>
-        <div class="transport">
-          <div class="times"><span class="elapsed">0:00</span><span class="remaining">-2:55</span></div>
-          <input type="range" class="seek" min="0" max="175" step="0.1" value="0" aria-label="Seek Fire, Drum practice (no drums)">
-        </div>
-        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/fire-no-drums.mp3"></audio>
-      </div>
-      <div class="player" data-player="bass">
-        <h3 class="player-title">Bass practice (no bass)</h3>
-        <div class="controls">
-          <button type="button" class="play" data-action="play" aria-label="Play Bass practice (no bass)">
-            <span class="play-icon" aria-hidden="true">▶</span>
-            <span class="play-label" data-idle-label="Play along">Play along</span>
-          </button>
-          <button type="button" class="back10" data-action="back10" aria-label="Back 10 seconds">
-            <span class="back10-icon" aria-hidden="true">⟲</span>
-            <span class="back10-num">10</span>
-          </button>
-          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Bass practice (no bass)">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M12 16.5 6 22h12l-6-5.5ZM3 3h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3v-2h3V5H3v11h3v2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
-          </svg>
-          </button>
-        </div>
-        <div class="transport">
-          <div class="times"><span class="elapsed">0:00</span><span class="remaining">-2:55</span></div>
-          <input type="range" class="seek" min="0" max="175" step="0.1" value="0" aria-label="Seek Fire, Bass practice (no bass)">
-        </div>
-        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/fire-no-bass.mp3"></audio>
+        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/fire-bdg.mp3"></audio>
       </div>
       <div class="links">
         <a href="https://guitarprotabs.org/tabs/springsteenbruce/fire-2-17647">Drum tab (Batterie)</a>
       </div>
-      <p class="note">On the band play-along, the first 15 seconds or so after the count-off are thin — that intro is mostly bass. The drum practice track keeps the bass in. The bass practice track keeps the drums, but that opening is still thin because it’s mostly bass.</p>
+      <p class="note">The first 15 seconds or so after the count-off are thin — that intro is mostly bass, so unchecking Bass leaves a quiet opening. Guitar separation on this live recording is uneven: the guitar stem is quiet in the early verses (piano and vocal carry the harmony) and more present later. Some guitar may still be audible in the piano/organ bed when Guitar is unchecked.</p>
     </article>
 
     <article class="song" data-song="come-together">
@@ -387,41 +351,21 @@
           <p class="facts">~83 BPM · 4:28</p>
         </div>
       </div>
-      <div class="player" data-player="original">
-        <h3 class="player-title">Original song</h3>
+      <div class="player">
         <div class="controls">
-          <button type="button" class="play" data-action="play" aria-label="Play Original song">
-            <span class="play-icon" aria-hidden="true">▶</span>
-            <span class="play-label" data-idle-label="Play">Play</span>
-          </button>
-          <button type="button" class="back10" data-action="back10" aria-label="Back 10 seconds">
-            <span class="back10-icon" aria-hidden="true">⟲</span>
-            <span class="back10-num">10</span>
-          </button>
-          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Original song">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M12 16.5 6 22h12l-6-5.5ZM3 3h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3v-2h3V5H3v11h3v2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
-          </svg>
-          </button>
-        </div>
-        <div class="transport">
-          <div class="times"><span class="elapsed">0:00</span><span class="remaining">-4:20</span></div>
-          <input type="range" class="seek" min="0" max="260" step="0.1" value="0" aria-label="Seek Come Together, Original song">
-        </div>
-        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/come-together-original.mp3"></audio>
-      </div>
-      <div class="player" data-player="band">
-        <h3 class="player-title">Band play-along (no drums, no bass)</h3>
-        <div class="controls">
-          <button type="button" class="play" data-action="play" aria-label="Play Band play-along (no drums, no bass)">
+          <button type="button" class="play" data-action="play" aria-label="Play Come Together">
             <span class="play-icon" aria-hidden="true">▶</span>
             <span class="play-label" data-idle-label="Play along">Play along</span>
           </button>
-          <button type="button" class="back10" data-action="back10" aria-label="Back 10 seconds">
-            <span class="back10-icon" aria-hidden="true">⟲</span>
-            <span class="back10-num">10</span>
+          <button type="button" class="skip" data-action="back10" aria-label="Back 10 seconds">
+            <span class="skip-icon" aria-hidden="true">⟲</span>
+            <span class="skip-num">10</span>
           </button>
-          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Band play-along (no drums, no bass)">
+          <button type="button" class="skip" data-action="fwd10" aria-label="Forward 10 seconds">
+            <span class="skip-icon" aria-hidden="true">⟳</span>
+            <span class="skip-num">10</span>
+          </button>
+          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Come Together">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path fill="currentColor" d="M12 16.5 6 22h12l-6-5.5ZM3 3h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3v-2h3V5H3v11h3v2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
           </svg>
@@ -429,55 +373,14 @@
         </div>
         <div class="transport">
           <div class="times"><span class="elapsed">0:00</span><span class="remaining">-4:28</span></div>
-          <input type="range" class="seek" min="0" max="268" step="0.1" value="0" aria-label="Seek Come Together, Band play-along (no drums, no bass)">
+          <input type="range" class="seek" min="0" max="268" step="0.1" value="0" aria-label="Seek Come Together">
         </div>
-        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/come-together.mp3"></audio>
-      </div>
-      <div class="player" data-player="solo">
-        <h3 class="player-title">Drum practice (no drums)</h3>
-        <div class="controls">
-          <button type="button" class="play" data-action="play" aria-label="Play Drum practice (no drums)">
-            <span class="play-icon" aria-hidden="true">▶</span>
-            <span class="play-label" data-idle-label="Play along">Play along</span>
-          </button>
-          <button type="button" class="back10" data-action="back10" aria-label="Back 10 seconds">
-            <span class="back10-icon" aria-hidden="true">⟲</span>
-            <span class="back10-num">10</span>
-          </button>
-          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Drum practice (no drums)">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M12 16.5 6 22h12l-6-5.5ZM3 3h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3v-2h3V5H3v11h3v2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
-          </svg>
-          </button>
+        <div class="stems" role="group" aria-label="Instruments in the mix">
+          <label class="stem"><input type="checkbox" data-stem="bass" checked> Bass</label>
+          <label class="stem"><input type="checkbox" data-stem="drums" checked> Drums</label>
+          <label class="stem"><input type="checkbox" data-stem="guitar" checked> Guitar</label>
         </div>
-        <div class="transport">
-          <div class="times"><span class="elapsed">0:00</span><span class="remaining">-4:28</span></div>
-          <input type="range" class="seek" min="0" max="268" step="0.1" value="0" aria-label="Seek Come Together, Drum practice (no drums)">
-        </div>
-        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/come-together-no-drums.mp3"></audio>
-      </div>
-      <div class="player" data-player="bass">
-        <h3 class="player-title">Bass practice (no bass)</h3>
-        <div class="controls">
-          <button type="button" class="play" data-action="play" aria-label="Play Bass practice (no bass)">
-            <span class="play-icon" aria-hidden="true">▶</span>
-            <span class="play-label" data-idle-label="Play along">Play along</span>
-          </button>
-          <button type="button" class="back10" data-action="back10" aria-label="Back 10 seconds">
-            <span class="back10-icon" aria-hidden="true">⟲</span>
-            <span class="back10-num">10</span>
-          </button>
-          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Bass practice (no bass)">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M12 16.5 6 22h12l-6-5.5ZM3 3h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3v-2h3V5H3v11h3v2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
-          </svg>
-          </button>
-        </div>
-        <div class="transport">
-          <div class="times"><span class="elapsed">0:00</span><span class="remaining">-4:28</span></div>
-          <input type="range" class="seek" min="0" max="268" step="0.1" value="0" aria-label="Seek Come Together, Bass practice (no bass)">
-        </div>
-        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/come-together-no-bass.mp3"></audio>
+        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/come-together-bdg.mp3"></audio>
       </div>
       <div class="links">
         <a href="https://www.youtube.com/watch?v=tSPZcPHsl_U">Drumeo drum lesson</a>
@@ -494,41 +397,21 @@
           <p class="facts">~108 BPM · 2:48</p>
         </div>
       </div>
-      <div class="player" data-player="original">
-        <h3 class="player-title">Original song</h3>
+      <div class="player">
         <div class="controls">
-          <button type="button" class="play" data-action="play" aria-label="Play Original song">
-            <span class="play-icon" aria-hidden="true">▶</span>
-            <span class="play-label" data-idle-label="Play">Play</span>
-          </button>
-          <button type="button" class="back10" data-action="back10" aria-label="Back 10 seconds">
-            <span class="back10-icon" aria-hidden="true">⟲</span>
-            <span class="back10-num">10</span>
-          </button>
-          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Original song">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M12 16.5 6 22h12l-6-5.5ZM3 3h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3v-2h3V5H3v11h3v2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
-          </svg>
-          </button>
-        </div>
-        <div class="transport">
-          <div class="times"><span class="elapsed">0:00</span><span class="remaining">-2:47</span></div>
-          <input type="range" class="seek" min="0" max="167" step="0.1" value="0" aria-label="Seek Down on the Corner, Original song">
-        </div>
-        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/down-on-the-corner-original.mp3"></audio>
-      </div>
-      <div class="player" data-player="band">
-        <h3 class="player-title">Band play-along (no drums, no bass)</h3>
-        <div class="controls">
-          <button type="button" class="play" data-action="play" aria-label="Play Band play-along (no drums, no bass)">
+          <button type="button" class="play" data-action="play" aria-label="Play Down on the Corner">
             <span class="play-icon" aria-hidden="true">▶</span>
             <span class="play-label" data-idle-label="Play along">Play along</span>
           </button>
-          <button type="button" class="back10" data-action="back10" aria-label="Back 10 seconds">
-            <span class="back10-icon" aria-hidden="true">⟲</span>
-            <span class="back10-num">10</span>
+          <button type="button" class="skip" data-action="back10" aria-label="Back 10 seconds">
+            <span class="skip-icon" aria-hidden="true">⟲</span>
+            <span class="skip-num">10</span>
           </button>
-          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Band play-along (no drums, no bass)">
+          <button type="button" class="skip" data-action="fwd10" aria-label="Forward 10 seconds">
+            <span class="skip-icon" aria-hidden="true">⟳</span>
+            <span class="skip-num">10</span>
+          </button>
+          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Down on the Corner">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path fill="currentColor" d="M12 16.5 6 22h12l-6-5.5ZM3 3h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3v-2h3V5H3v11h3v2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
           </svg>
@@ -536,61 +419,20 @@
         </div>
         <div class="transport">
           <div class="times"><span class="elapsed">0:00</span><span class="remaining">-2:48</span></div>
-          <input type="range" class="seek" min="0" max="168" step="0.1" value="0" aria-label="Seek Down on the Corner, Band play-along (no drums, no bass)">
+          <input type="range" class="seek" min="0" max="168" step="0.1" value="0" aria-label="Seek Down on the Corner">
         </div>
-        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/down-on-the-corner.mp3"></audio>
-      </div>
-      <div class="player" data-player="solo">
-        <h3 class="player-title">Drum practice (no drums)</h3>
-        <div class="controls">
-          <button type="button" class="play" data-action="play" aria-label="Play Drum practice (no drums)">
-            <span class="play-icon" aria-hidden="true">▶</span>
-            <span class="play-label" data-idle-label="Play along">Play along</span>
-          </button>
-          <button type="button" class="back10" data-action="back10" aria-label="Back 10 seconds">
-            <span class="back10-icon" aria-hidden="true">⟲</span>
-            <span class="back10-num">10</span>
-          </button>
-          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Drum practice (no drums)">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M12 16.5 6 22h12l-6-5.5ZM3 3h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3v-2h3V5H3v11h3v2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
-          </svg>
-          </button>
+        <div class="stems" role="group" aria-label="Instruments in the mix">
+          <label class="stem"><input type="checkbox" data-stem="bass" checked> Bass</label>
+          <label class="stem"><input type="checkbox" data-stem="drums" checked> Drums</label>
+          <label class="stem"><input type="checkbox" data-stem="guitar" checked> Guitar</label>
         </div>
-        <div class="transport">
-          <div class="times"><span class="elapsed">0:00</span><span class="remaining">-2:48</span></div>
-          <input type="range" class="seek" min="0" max="168" step="0.1" value="0" aria-label="Seek Down on the Corner, Drum practice (no drums)">
-        </div>
-        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/down-on-the-corner-no-drums.mp3"></audio>
-      </div>
-      <div class="player" data-player="bass">
-        <h3 class="player-title">Bass practice (no bass)</h3>
-        <div class="controls">
-          <button type="button" class="play" data-action="play" aria-label="Play Bass practice (no bass)">
-            <span class="play-icon" aria-hidden="true">▶</span>
-            <span class="play-label" data-idle-label="Play along">Play along</span>
-          </button>
-          <button type="button" class="back10" data-action="back10" aria-label="Back 10 seconds">
-            <span class="back10-icon" aria-hidden="true">⟲</span>
-            <span class="back10-num">10</span>
-          </button>
-          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Bass practice (no bass)">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M12 16.5 6 22h12l-6-5.5ZM3 3h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3v-2h3V5H3v11h3v2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
-          </svg>
-          </button>
-        </div>
-        <div class="transport">
-          <div class="times"><span class="elapsed">0:00</span><span class="remaining">-2:48</span></div>
-          <input type="range" class="seek" min="0" max="168" step="0.1" value="0" aria-label="Seek Down on the Corner, Bass practice (no bass)">
-        </div>
-        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/down-on-the-corner-no-bass.mp3"></audio>
+        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/down-on-the-corner-bdg.mp3"></audio>
       </div>
       <div class="links">
         <a href="https://www.youtube.com/watch?v=byNurJPlH4A">Drum lesson</a>
         <a href="https://www.ttabs.com/tabs.php?id=253912">Drum tab</a>
       </div>
-      <p class="note">The quiet cowbell intro is skipped on the practice tracks, so the count-off leads straight into the guitar riff.</p>
+      <p class="note">The quiet cowbell intro is skipped, so the count-off leads straight into the guitar riff. Unchecking Guitar leaves some of the acoustic/second-guitar and other accompaniment in the bed — Demucs didn’t put all of it in the guitar stem.</p>
     </article>
 
     <article class="song" data-song="seven-nation-army">
@@ -602,87 +444,21 @@
           <p class="facts">~120 BPM · 4:02</p>
         </div>
       </div>
-      <div class="player" data-player="original">
-        <h3 class="player-title">Original song</h3>
+      <div class="player">
         <div class="controls">
-          <button type="button" class="play" data-action="play" aria-label="Play Original song">
-            <span class="play-icon" aria-hidden="true">▶</span>
-            <span class="play-label" data-idle-label="Play">Play</span>
-          </button>
-          <button type="button" class="back10" data-action="back10" aria-label="Back 10 seconds">
-            <span class="back10-icon" aria-hidden="true">⟲</span>
-            <span class="back10-num">10</span>
-          </button>
-          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Original song">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M12 16.5 6 22h12l-6-5.5ZM3 3h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3v-2h3V5H3v11h3v2H3a2 2 0 0 1 2-2V5a2 2 0 0 1 2-2Z"/>
-          </svg>
-          </button>
-        </div>
-        <div class="transport">
-          <div class="times"><span class="elapsed">0:00</span><span class="remaining">-3:51</span></div>
-          <input type="range" class="seek" min="0" max="231" step="0.1" value="0" aria-label="Seek Seven Nation Army, Original song">
-        </div>
-        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/seven-nation-army-original.mp3"></audio>
-      </div>
-      <div class="player" data-player="band">
-        <h3 class="player-title">Band play-along (no drums, no bass)</h3>
-        <div class="controls">
-          <button type="button" class="play" data-action="play" aria-label="Play Band play-along (no drums, no bass)">
+          <button type="button" class="play" data-action="play" aria-label="Play Seven Nation Army">
             <span class="play-icon" aria-hidden="true">▶</span>
             <span class="play-label" data-idle-label="Play along">Play along</span>
           </button>
-          <button type="button" class="back10" data-action="back10" aria-label="Back 10 seconds">
-            <span class="back10-icon" aria-hidden="true">⟲</span>
-            <span class="back10-num">10</span>
+          <button type="button" class="skip" data-action="back10" aria-label="Back 10 seconds">
+            <span class="skip-icon" aria-hidden="true">⟲</span>
+            <span class="skip-num">10</span>
           </button>
-          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Band play-along (no drums, no bass)">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M12 16.5 6 22h12l-6-5.5ZM3 3h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3v-2h3V5H3v11h3v2H3a2 2 0 0 1 2-2V5a2 2 0 0 1 2-2Z"/>
-          </svg>
+          <button type="button" class="skip" data-action="fwd10" aria-label="Forward 10 seconds">
+            <span class="skip-icon" aria-hidden="true">⟳</span>
+            <span class="skip-num">10</span>
           </button>
-        </div>
-        <div class="transport">
-          <div class="times"><span class="elapsed">0:00</span><span class="remaining">-4:02</span></div>
-          <input type="range" class="seek" min="0" max="242" step="0.1" value="0" aria-label="Seek Seven Nation Army, Band play-along (no drums, no bass)">
-        </div>
-        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/seven-nation-army.mp3"></audio>
-      </div>
-      <div class="player" data-player="solo">
-        <h3 class="player-title">Drum practice (no drums)</h3>
-        <div class="controls">
-          <button type="button" class="play" data-action="play" aria-label="Play Drum practice (no drums)">
-            <span class="play-icon" aria-hidden="true">▶</span>
-            <span class="play-label" data-idle-label="Play along">Play along</span>
-          </button>
-          <button type="button" class="back10" data-action="back10" aria-label="Back 10 seconds">
-            <span class="back10-icon" aria-hidden="true">⟲</span>
-            <span class="back10-num">10</span>
-          </button>
-          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Drum practice (no drums)">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M12 16.5 6 22h12l-6-5.5ZM3 3h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3v-2h3V5H3v11h3v2H3a2 2 0 0 1 2-2V5a2 2 0 0 1 2-2Z"/>
-          </svg>
-          </button>
-        </div>
-        <div class="transport">
-          <div class="times"><span class="elapsed">0:00</span><span class="remaining">-4:02</span></div>
-          <input type="range" class="seek" min="0" max="242" step="0.1" value="0" aria-label="Seek Seven Nation Army, Drum practice (no drums)">
-        </div>
-        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/seven-nation-army-no-drums.mp3"></audio>
-      </div>
-      <div class="player" data-player="bass">
-        <h3 class="player-title">Bass practice (no bass)</h3>
-        <div class="controls">
-          <button type="button" class="play" data-action="play" aria-label="Play Bass practice (no bass)">
-            <span class="play-icon" aria-hidden="true">▶</span>
-            <span class="play-label" data-idle-label="Play along">Play along</span>
-          </button>
-          <button type="button" class="back10" data-action="back10" aria-label="Back 10 seconds">
-            <span class="back10-icon" aria-hidden="true">⟲</span>
-            <span class="back10-num">10</span>
-          </button>
-          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Bass practice (no bass)">
+          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Seven Nation Army">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path fill="currentColor" d="M12 16.5 6 22h12l-6-5.5ZM3 3h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3v-2h3V5H3v11h3v2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
           </svg>
@@ -690,15 +466,20 @@
         </div>
         <div class="transport">
           <div class="times"><span class="elapsed">0:00</span><span class="remaining">-4:02</span></div>
-          <input type="range" class="seek" min="0" max="242" step="0.1" value="0" aria-label="Seek Seven Nation Army, Bass practice (no bass)">
+          <input type="range" class="seek" min="0" max="242" step="0.1" value="0" aria-label="Seek Seven Nation Army">
         </div>
-        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/seven-nation-army-no-bass.mp3"></audio>
+        <div class="stems" role="group" aria-label="Instruments in the mix">
+          <label class="stem"><input type="checkbox" data-stem="bass" checked> Bass</label>
+          <label class="stem"><input type="checkbox" data-stem="drums" checked> Drums</label>
+          <label class="stem"><input type="checkbox" data-stem="guitar" checked> Guitar</label>
+        </div>
+        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/seven-nation-army-bdg.mp3"></audio>
       </div>
       <div class="links">
         <a href="https://www.youtube.com/watch?v=VgNaDah9S5s">Drum lesson</a>
         <a href="https://www.youtube.com/watch?v=cqBqwyYKYlw">Drum tutorial #2</a>
       </div>
-      <p class="note">The practice tracks start on the opening guitar riff. The octave-pedal riff landed in the bass stem, so the band and bass practice tracks drop it — Stephen can play it himself. The drum practice track keeps the riff. Drums come in on the third time through the riff, four bars later. The verse is a four-on-the-floor kick and floor tom with the hi-hat on 2 and 4; the chorus opens up to snare on 2 and 4 and crashes on every beat.</p>
+      <p class="note">The mix starts on the opening riff. That riff is an octave-pedal guitar that Demucs treats as bass, so uncheck Bass to drop it — for Stephen, or if you’re practicing the riff. Uncheck Guitar to drop the later overdriven guitar parts; the riff will still play if Bass is checked. Drums come in on the third time through the riff, four bars later. The verse is a four-on-the-floor kick and floor tom with the hi-hat on 2 and 4; the chorus opens up to snare on 2 and 4 and crashes on every beat.</p>
     </article>
 
     <article class="song" data-song="mississippi-queen">
@@ -710,87 +491,21 @@
           <p class="facts">~140 BPM · 2:37</p>
         </div>
       </div>
-      <div class="player" data-player="original">
-        <h3 class="player-title">Original song</h3>
+      <div class="player">
         <div class="controls">
-          <button type="button" class="play" data-action="play" aria-label="Play Original song">
-            <span class="play-icon" aria-hidden="true">▶</span>
-            <span class="play-label" data-idle-label="Play">Play</span>
-          </button>
-          <button type="button" class="back10" data-action="back10" aria-label="Back 10 seconds">
-            <span class="back10-icon" aria-hidden="true">⟲</span>
-            <span class="back10-num">10</span>
-          </button>
-          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Original song">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M12 16.5 6 22h12l-6-5.5ZM3 3h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3v-2h3V5H3v11h3v2H3a2 2 0 0 1 2-2V5a2 2 0 0 1 2-2Z"/>
-          </svg>
-          </button>
-        </div>
-        <div class="transport">
-          <div class="times"><span class="elapsed">0:00</span><span class="remaining">-2:30</span></div>
-          <input type="range" class="seek" min="0" max="150" step="0.1" value="0" aria-label="Seek Mississippi Queen, Original song">
-        </div>
-        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/mississippi-queen-original.mp3"></audio>
-      </div>
-      <div class="player" data-player="band">
-        <h3 class="player-title">Band play-along (no drums, no bass)</h3>
-        <div class="controls">
-          <button type="button" class="play" data-action="play" aria-label="Play Band play-along (no drums, no bass)">
+          <button type="button" class="play" data-action="play" aria-label="Play Mississippi Queen">
             <span class="play-icon" aria-hidden="true">▶</span>
             <span class="play-label" data-idle-label="Play along">Play along</span>
           </button>
-          <button type="button" class="back10" data-action="back10" aria-label="Back 10 seconds">
-            <span class="back10-icon" aria-hidden="true">⟲</span>
-            <span class="back10-num">10</span>
+          <button type="button" class="skip" data-action="back10" aria-label="Back 10 seconds">
+            <span class="skip-icon" aria-hidden="true">⟲</span>
+            <span class="skip-num">10</span>
           </button>
-          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Band play-along (no drums, no bass)">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M12 16.5 6 22h12l-6-5.5ZM3 3h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3v-2h3V5H3v11h3v2H3a2 2 0 0 1 2-2V5a2 2 0 0 1 2-2Z"/>
-          </svg>
+          <button type="button" class="skip" data-action="fwd10" aria-label="Forward 10 seconds">
+            <span class="skip-icon" aria-hidden="true">⟳</span>
+            <span class="skip-num">10</span>
           </button>
-        </div>
-        <div class="transport">
-          <div class="times"><span class="elapsed">0:00</span><span class="remaining">-2:37</span></div>
-          <input type="range" class="seek" min="0" max="157" step="0.1" value="0" aria-label="Seek Mississippi Queen, Band play-along (no drums, no bass)">
-        </div>
-        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/mississippi-queen.mp3"></audio>
-      </div>
-      <div class="player" data-player="solo">
-        <h3 class="player-title">Drum practice (no drums)</h3>
-        <div class="controls">
-          <button type="button" class="play" data-action="play" aria-label="Play Drum practice (no drums)">
-            <span class="play-icon" aria-hidden="true">▶</span>
-            <span class="play-label" data-idle-label="Play along">Play along</span>
-          </button>
-          <button type="button" class="back10" data-action="back10" aria-label="Back 10 seconds">
-            <span class="back10-icon" aria-hidden="true">⟲</span>
-            <span class="back10-num">10</span>
-          </button>
-          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Drum practice (no drums)">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M12 16.5 6 22h12l-6-5.5ZM3 3h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3v-2h3V5H3v11h3v2H3a2 2 0 0 1 2-2V5a2 2 0 0 1 2-2Z"/>
-          </svg>
-          </button>
-        </div>
-        <div class="transport">
-          <div class="times"><span class="elapsed">0:00</span><span class="remaining">-2:37</span></div>
-          <input type="range" class="seek" min="0" max="157" step="0.1" value="0" aria-label="Seek Mississippi Queen, Drum practice (no drums)">
-        </div>
-        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/mississippi-queen-no-drums.mp3"></audio>
-      </div>
-      <div class="player" data-player="bass">
-        <h3 class="player-title">Bass practice (no bass)</h3>
-        <div class="controls">
-          <button type="button" class="play" data-action="play" aria-label="Play Bass practice (no bass)">
-            <span class="play-icon" aria-hidden="true">▶</span>
-            <span class="play-label" data-idle-label="Play along">Play along</span>
-          </button>
-          <button type="button" class="back10" data-action="back10" aria-label="Back 10 seconds">
-            <span class="back10-icon" aria-hidden="true">⟲</span>
-            <span class="back10-num">10</span>
-          </button>
-          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Bass practice (no bass)">
+          <button type="button" class="airplay" data-action="airplay" aria-label="Choose AirPlay speaker for Mississippi Queen">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path fill="currentColor" d="M12 16.5 6 22h12l-6-5.5ZM3 3h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3v-2h3V5H3v11h3v2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
           </svg>
@@ -798,15 +513,20 @@
         </div>
         <div class="transport">
           <div class="times"><span class="elapsed">0:00</span><span class="remaining">-2:37</span></div>
-          <input type="range" class="seek" min="0" max="157" step="0.1" value="0" aria-label="Seek Mississippi Queen, Bass practice (no bass)">
+          <input type="range" class="seek" min="0" max="157" step="0.1" value="0" aria-label="Seek Mississippi Queen">
         </div>
-        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/mississippi-queen-no-bass.mp3"></audio>
+        <div class="stems" role="group" aria-label="Instruments in the mix">
+          <label class="stem"><input type="checkbox" data-stem="bass" checked> Bass</label>
+          <label class="stem"><input type="checkbox" data-stem="drums" checked> Drums</label>
+          <label class="stem"><input type="checkbox" data-stem="guitar" checked> Guitar</label>
+        </div>
+        <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/mississippi-queen-bdg.mp3"></audio>
       </div>
       <div class="links">
         <a href="https://www.youtube.com/watch?v=xfc_Q00XM7k">Drum lesson</a>
         <a href="https://www.youtube.com/watch?v=FT5rOd6yndY">Drum play-along</a>
       </div>
-      <p class="note">The practice tracks start on the first cowbell hit. On the band and drum practice tracks the cowbell is removed with the drums, so you play Corky Laing’s intro yourself right after the 4. The bass practice track keeps the drums, so the cowbell is audible on that first beat. The guitar answers in bar 2, and the kit comes in with a snare-flam fill around bar 6. The groove is a hard-rock shuffle with the cowbell on the quarters.</p>
+      <p class="note">Tracks start on the first cowbell hit. Uncheck Drums to play Corky Laing’s cowbell intro yourself right after the 4; if Drums is checked, the cowbell is audible on that first beat. The guitar answers after the opening cowbell bars, and the kit comes in with a snare-flam fill around bar 6. The groove is a hard-rock shuffle with the cowbell on the quarters.</p>
     </article>
   </div>
 
@@ -816,6 +536,7 @@
     (function () {
       const toastEl = document.querySelector(".toast");
       let toastTimer;
+      const prefetched = new Set();
 
       function toast(msg) {
         toastEl.textContent = msg;
@@ -854,24 +575,58 @@
         label.textContent = playing ? "Pause" : idleLabel(player);
       }
 
+      function comboKey(player) {
+        const on = (name) => player.querySelector('[data-stem="' + name + '"]').checked;
+        return (on("bass") ? "b" : "x") + (on("drums") ? "d" : "x") + (on("guitar") ? "g" : "x");
+      }
+
+      function comboSrc(slug, key) {
+        return "audio/" + slug + "-" + key + ".mp3";
+      }
+
+      function prefetch(url) {
+        if (prefetched.has(url)) return;
+        prefetched.add(url);
+        const a = new Audio();
+        a.preload = "auto";
+        a.src = url;
+      }
+
+      function prefetchSong(slug) {
+        for (const b of ["b", "x"]) {
+          for (const d of ["d", "x"]) {
+            for (const g of ["g", "x"]) {
+              prefetch(comboSrc(slug, b + d + g));
+            }
+          }
+        }
+      }
+
       const players = [...document.querySelectorAll(".player")];
+      let activeAudio = null;
 
       function pauseOthers(except) {
         players.forEach((player) => {
           const audio = player.querySelector("audio");
           if (audio !== except) {
+            player._swapToken = (player._swapToken || 0) + 1;
             audio.pause();
             setPlaying(player, false);
           }
         });
+        activeAudio = except || null;
       }
 
       players.forEach((player) => {
+        const song = player.closest(".song");
+        const slug = song.getAttribute("data-song");
         const audio = player.querySelector("audio");
         const seek = player.querySelector(".seek");
         const elapsed = player.querySelector(".elapsed");
         const remaining = player.querySelector(".remaining");
         let seeking = false;
+        player._swapToken = 0;
+        audio.dataset.combo = comboKey(player);
 
         function syncTimes() {
           const dur = audio.duration || Number(seek.max) || 0;
@@ -881,7 +636,65 @@
           remaining.textContent = "−" + fmt(Math.max(0, dur - cur));
         }
 
-        audio.addEventListener("loadedmetadata", () => {
+        function applyCombo(opts) {
+          const key = comboKey(player);
+          const src = comboSrc(slug, key);
+          const shouldPlay = opts && "play" in opts
+            ? opts.play
+            : (!audio.paused && !audio.ended);
+          if (audio.dataset.combo === key && audio.getAttribute("src") === src) {
+            if (shouldPlay && audio.paused) {
+              activeAudio = audio;
+              const playPromise = audio.play();
+              if (playPromise && playPromise.catch) playPromise.catch(() => {});
+            }
+            return;
+          }
+          const t = audio.currentTime || 0;
+          const token = ++player._swapToken;
+          audio.dataset.combo = key;
+          let attempts = 0;
+          const cleanup = () => {
+            audio.removeEventListener("loadedmetadata", seekToSaved);
+            audio.removeEventListener("canplay", seekToSaved);
+            audio.removeEventListener("playing", seekToSaved);
+            audio.removeEventListener("seeked", onSeeked);
+          };
+          const seekToSaved = () => {
+            if (token !== player._swapToken) { cleanup(); return; }
+            try { audio.currentTime = t; } catch (err) {}
+            syncTimes();
+            if (Math.abs((audio.currentTime || 0) - t) <= 0.35) onSeeked();
+          };
+          const onSeeked = () => {
+            if (token !== player._swapToken) { cleanup(); return; }
+            if (Math.abs((audio.currentTime || 0) - t) > 0.35) {
+              if (attempts++ < 6) seekToSaved();
+              return;
+            }
+            cleanup();
+            syncTimes();
+            if (shouldPlay && activeAudio === audio) {
+              const playPromise = audio.play();
+              if (playPromise && playPromise.catch) playPromise.catch(() => {});
+            }
+          };
+          audio.addEventListener("loadedmetadata", seekToSaved);
+          audio.addEventListener("canplay", seekToSaved);
+          audio.addEventListener("playing", seekToSaved);
+          audio.addEventListener("seeked", onSeeked);
+          audio.src = src;
+          audio.load();
+          // Call play() in the same turn as the click/change so Safari
+          // treats it as a user gesture after the src swap (keeps AirPlay).
+          if (shouldPlay) {
+            activeAudio = audio;
+            const playPromise = audio.play();
+            if (playPromise && playPromise.catch) playPromise.catch(() => {});
+          }
+        }
+
+                audio.addEventListener("loadedmetadata", () => {
           if (isFinite(audio.duration)) seek.max = String(audio.duration);
           syncTimes();
         });
@@ -902,29 +715,41 @@
         player.querySelector('[data-action="play"]').addEventListener("click", () => {
           if (!audio.paused && !audio.ended) {
             audio.pause();
+            if (activeAudio === audio) activeAudio = null;
             return;
           }
           pauseOthers(audio);
-          const playPromise = audio.play();
+          prefetchSong(slug);
+          applyCombo({ play: true });
           showPicker(audio);
-          if (playPromise && playPromise.catch) {
-            playPromise.catch(() => toast("Safari blocked playback. Tap play once more."));
-          }
         });
 
-        player.querySelector('[data-action="back10"]').addEventListener("click", () => {
+        function mediaDuration() {
+          const d = audio.duration;
+          if (isFinite(d) && d > 0) return d;
+          const m = Number(seek.max);
+          return (isFinite(m) && m > 0) ? m : 0;
+        }
+
+        function skipBy(delta) {
           const wasPlaying = !audio.paused && !audio.ended;
-          audio.currentTime = Math.max(0, (audio.currentTime || 0) - 10);
+          const dur = mediaDuration();
+          audio.currentTime = Math.max(0, Math.min(dur || Infinity, (audio.currentTime || 0) + delta));
           syncTimes();
           if (wasPlaying && audio.paused) {
             const playPromise = audio.play();
             if (playPromise && playPromise.catch) playPromise.catch(() => {});
           }
-        });
+        }
+
+        player.querySelector('[data-action="back10"]').addEventListener("click", () => skipBy(-10));
+        player.querySelector('[data-action="fwd10"]').addEventListener("click", () => skipBy(10));
 
         player.querySelector('[data-action="airplay"]').addEventListener("click", () => {
           if (audio.paused) {
             pauseOthers(audio);
+            prefetchSong(slug);
+            applyCombo({ play: true });
             const playPromise = audio.play();
             if (playPromise && playPromise.catch) {
               playPromise.catch(() => {});
@@ -932,6 +757,19 @@
           }
           showPicker(audio);
         });
+
+        player.querySelectorAll("[data-stem]").forEach((box) => {
+          box.addEventListener("change", () => {
+            prefetchSong(slug);
+            applyCombo();
+          });
+        });
+      });
+
+      // Warm the default (all-checked) mix for each song; the other seven
+      // combos load when you play that song or touch its checkboxes.
+      document.querySelectorAll(".song").forEach((song) => {
+        prefetch(comboSrc(song.getAttribute("data-song"), "bdg"));
       });
     })();
   </script>
