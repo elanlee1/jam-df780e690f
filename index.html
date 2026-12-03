@@ -236,11 +236,66 @@
       flex: none;
     }
 
+
+    .resources {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0.95rem 0 0;
+    }
+    .resource {
+      position: relative;
+    }
+    .resource-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 2.7rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: #2f261f;
+      border: 1px solid var(--card-edge);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+    .resource-btn:active { background: #3a2f27; }
+    .resource-btn[aria-expanded="true"] {
+      background: #3a2e18;
+      border-color: #8a5a1e;
+    }
+    .resource-caret { font-size: 0.7rem; opacity: 0.75; }
+    .resource-menu {
+      display: none;
+      position: absolute;
+      left: 0;
+      top: calc(100% + 0.3rem);
+      z-index: 8;
+      min-width: 12.5rem;
+      padding: 0.3rem;
+      background: #2a211b;
+      border: 1px solid var(--card-edge);
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(0,0,0,.45);
+    }
+    .resource.is-open .resource-menu { display: block; }
+    .resource-menu a {
+      display: block;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 0.85rem 0.9rem;
+      border-radius: 10px;
+      line-height: 1.2;
+    }
+    .resource-menu a:active { background: #3a2f27; }
     .links {
       display: flex;
       flex-wrap: wrap;
       gap: 0.45rem 0.35rem;
-      margin: 0.95rem 0 0;
+      margin: 0.7rem 0 0;
     }
     .links a {
       color: var(--ink);
@@ -336,6 +391,28 @@
         </div>
         <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/fire-bdg.mp3"></audio>
       </div>
+      <div class="resources">
+      <div class="resource" data-resource="videos">
+        <button type="button" class="resource-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Videos for Fire">
+          Videos <span class="resource-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="resource-menu" role="menu" hidden>
+          <a role="menuitem" href="https://www.youtube.com/watch?v=Gy-Q15sSszg" target="_blank" rel="noopener noreferrer">Guitar</a>
+          <a role="menuitem" href="https://www.youtube.com/watch?v=E1MeuVQ-f_Q" target="_blank" rel="noopener noreferrer">Bass</a>
+          <a role="menuitem" href="https://www.youtube.com/watch?v=KvSzvQdSmug" target="_blank" rel="noopener noreferrer">Drums</a>
+        </div>
+      </div>
+      <div class="resource" data-resource="tabs">
+        <button type="button" class="resource-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Tablature for Fire">
+          Tablature <span class="resource-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="resource-menu" role="menu" hidden>
+          <a role="menuitem" href="https://www.songsterr.com/a/wsa/bruce-springsteen-fire-tab-s27466" target="_blank" rel="noopener noreferrer">Guitar</a>
+          <a role="menuitem" href="https://www.songsterr.com/a/wsa/bruce-springsteen-fire-bass-tab-s27466" target="_blank" rel="noopener noreferrer">Bass</a>
+          <a role="menuitem" href="https://www.songsterr.com/a/wsa/bruce-springsteen-fire-drum-tab-s27466" target="_blank" rel="noopener noreferrer">Drums</a>
+        </div>
+      </div>
+      </div>
       <div class="links">
         <a href="https://guitarprotabs.org/tabs/springsteenbruce/fire-2-17647">Drum tab (Batterie)</a>
       </div>
@@ -382,6 +459,28 @@
         </div>
         <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/come-together-bdg.mp3"></audio>
       </div>
+      <div class="resources">
+      <div class="resource" data-resource="videos">
+        <button type="button" class="resource-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Videos for Come Together">
+          Videos <span class="resource-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="resource-menu" role="menu" hidden>
+          <a role="menuitem" href="https://www.youtube.com/watch?v=Q9QnM-tuOic" target="_blank" rel="noopener noreferrer">Guitar</a>
+          <a role="menuitem" href="https://www.youtube.com/watch?v=Z5uUpLEvFOs" target="_blank" rel="noopener noreferrer">Bass</a>
+          <a role="menuitem" href="https://www.youtube.com/watch?v=5j8YF1_ddFo" target="_blank" rel="noopener noreferrer">Drums</a>
+        </div>
+      </div>
+      <div class="resource" data-resource="tabs">
+        <button type="button" class="resource-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Tablature for Come Together">
+          Tablature <span class="resource-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="resource-menu" role="menu" hidden>
+          <a role="menuitem" href="https://www.songsterr.com/a/wsa/beatles-come-together-tab-s62923" target="_blank" rel="noopener noreferrer">Guitar</a>
+          <a role="menuitem" href="https://www.songsterr.com/a/wsa/beatles-come-together-bass-tab-s62923" target="_blank" rel="noopener noreferrer">Bass</a>
+          <a role="menuitem" href="https://www.songsterr.com/a/wsa/beatles-come-together-drum-tab-s62923" target="_blank" rel="noopener noreferrer">Drums</a>
+        </div>
+      </div>
+      </div>
       <div class="links">
         <a href="https://www.youtube.com/watch?v=tSPZcPHsl_U">Drumeo drum lesson</a>
         <a href="https://www.youtube.com/watch?v=UvRBaiwIcdQ">Drum tutorial #2</a>
@@ -427,6 +526,28 @@
           <label class="stem"><input type="checkbox" data-stem="guitar" checked> Guitar</label>
         </div>
         <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/down-on-the-corner-bdg.mp3"></audio>
+      </div>
+      <div class="resources">
+      <div class="resource" data-resource="videos">
+        <button type="button" class="resource-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Videos for Down on the Corner">
+          Videos <span class="resource-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="resource-menu" role="menu" hidden>
+          <a role="menuitem" href="https://www.youtube.com/watch?v=rbBpvs4d2NM" target="_blank" rel="noopener noreferrer">Guitar</a>
+          <a role="menuitem" href="https://www.youtube.com/watch?v=Y5HYdTUlooc" target="_blank" rel="noopener noreferrer">Bass</a>
+          <a role="menuitem" href="https://www.youtube.com/watch?v=oSJ0q_93ynM" target="_blank" rel="noopener noreferrer">Drums</a>
+        </div>
+      </div>
+      <div class="resource" data-resource="tabs">
+        <button type="button" class="resource-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Tablature for Down on the Corner">
+          Tablature <span class="resource-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="resource-menu" role="menu" hidden>
+          <a role="menuitem" href="https://www.songsterr.com/a/wsa/creedence-clearwater-revival-down-on-the-corner-tab-s4584" target="_blank" rel="noopener noreferrer">Guitar</a>
+          <a role="menuitem" href="https://www.songsterr.com/a/wsa/creedence-clearwater-revival-down-on-the-corner-bass-tab-s4584" target="_blank" rel="noopener noreferrer">Bass</a>
+          <a role="menuitem" href="https://www.songsterr.com/a/wsa/creedence-clearwater-revival-down-on-the-corner-drum-tab-s4584" target="_blank" rel="noopener noreferrer">Drums</a>
+        </div>
+      </div>
       </div>
       <div class="links">
         <a href="https://www.youtube.com/watch?v=byNurJPlH4A">Drum lesson</a>
@@ -475,6 +596,28 @@
         </div>
         <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/seven-nation-army-bdg.mp3"></audio>
       </div>
+      <div class="resources">
+      <div class="resource" data-resource="videos">
+        <button type="button" class="resource-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Videos for Seven Nation Army">
+          Videos <span class="resource-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="resource-menu" role="menu" hidden>
+          <a role="menuitem" href="https://www.youtube.com/watch?v=Sj0fS6uqagE" target="_blank" rel="noopener noreferrer">Guitar</a>
+          <a role="menuitem" href="https://www.youtube.com/watch?v=LwxxRjoQ5cc" target="_blank" rel="noopener noreferrer">Bass</a>
+          <a role="menuitem" href="https://www.youtube.com/watch?v=wJvAOovMoeI" target="_blank" rel="noopener noreferrer">Drums</a>
+        </div>
+      </div>
+      <div class="resource" data-resource="tabs">
+        <button type="button" class="resource-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Tablature for Seven Nation Army">
+          Tablature <span class="resource-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="resource-menu" role="menu" hidden>
+          <a role="menuitem" href="https://www.songsterr.com/a/wsa/white-stripes-seven-nation-army-tab-s265" target="_blank" rel="noopener noreferrer">Guitar</a>
+          <a role="menuitem" href="https://www.songsterr.com/a/wsa/white-stripes-seven-nation-army-with-tab-s2760202" target="_blank" rel="noopener noreferrer">Bass</a>
+          <a role="menuitem" href="https://www.songsterr.com/a/wsa/white-stripes-seven-nation-army-drum-tab-s265" target="_blank" rel="noopener noreferrer">Drums</a>
+        </div>
+      </div>
+      </div>
       <div class="links">
         <a href="https://www.youtube.com/watch?v=VgNaDah9S5s">Drum lesson</a>
         <a href="https://www.youtube.com/watch?v=cqBqwyYKYlw">Drum tutorial #2</a>
@@ -521,6 +664,28 @@
           <label class="stem"><input type="checkbox" data-stem="guitar" checked> Guitar</label>
         </div>
         <audio preload="metadata" playsinline x-webkit-airplay="allow" src="audio/mississippi-queen-bdg.mp3"></audio>
+      </div>
+      <div class="resources">
+      <div class="resource" data-resource="videos">
+        <button type="button" class="resource-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Videos for Mississippi Queen">
+          Videos <span class="resource-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="resource-menu" role="menu" hidden>
+          <a role="menuitem" href="https://www.youtube.com/watch?v=ztXYnp1i_3c" target="_blank" rel="noopener noreferrer">Guitar</a>
+          <a role="menuitem" href="https://www.youtube.com/watch?v=DtrUCLgzlkM" target="_blank" rel="noopener noreferrer">Bass</a>
+          <a role="menuitem" href="https://www.youtube.com/watch?v=CZZ7IS5POps" target="_blank" rel="noopener noreferrer">Drums</a>
+        </div>
+      </div>
+      <div class="resource" data-resource="tabs">
+        <button type="button" class="resource-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Tablature for Mississippi Queen">
+          Tablature <span class="resource-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="resource-menu" role="menu" hidden>
+          <a role="menuitem" href="https://www.songsterr.com/a/wsa/mountain-mississippi-queen-tab-s460" target="_blank" rel="noopener noreferrer">Guitar</a>
+          <a role="menuitem" href="https://www.songsterr.com/a/wsa/mountain-mississippi-queen-bass-tab-s460" target="_blank" rel="noopener noreferrer">Bass</a>
+          <a role="menuitem" href="https://www.songsterr.com/a/wsa/mountain-mississippi-queen-drum-tab-s460" target="_blank" rel="noopener noreferrer">Drums</a>
+        </div>
+      </div>
       </div>
       <div class="links">
         <a href="https://www.youtube.com/watch?v=xfc_Q00XM7k">Drum lesson</a>
@@ -764,6 +929,42 @@
             applyCombo();
           });
         });
+      });
+
+
+      function closeResourceMenus(except) {
+        document.querySelectorAll(".resource.is-open").forEach((el) => {
+          if (el === except) return;
+          el.classList.remove("is-open");
+          const btn = el.querySelector(".resource-btn");
+          const menu = el.querySelector(".resource-menu");
+          if (btn) btn.setAttribute("aria-expanded", "false");
+          if (menu) menu.setAttribute("hidden", "");
+        });
+      }
+
+      document.querySelectorAll(".resource-btn").forEach((btn) => {
+        btn.addEventListener("click", (event) => {
+          event.stopPropagation();
+          const wrap = btn.closest(".resource");
+          const menu = wrap.querySelector(".resource-menu");
+          const willOpen = !wrap.classList.contains("is-open");
+          closeResourceMenus();
+          if (willOpen) {
+            wrap.classList.add("is-open");
+            btn.setAttribute("aria-expanded", "true");
+            menu.removeAttribute("hidden");
+          }
+        });
+      });
+
+      document.querySelectorAll(".resource-menu").forEach((menu) => {
+        menu.addEventListener("click", (event) => event.stopPropagation());
+      });
+
+      document.addEventListener("click", () => closeResourceMenus());
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeResourceMenus();
       });
 
       // Warm the default (all-checked) mix for each song; the other seven
